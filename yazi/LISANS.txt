@@ -1,0 +1,42 @@
+Bu klasördeki yazı tipleri SIL Open Font License 1.1 ile dağıtılır (https://openfontlicense.org).
+Harf sayısı azaltılmıştır, başka değişiklik yoktur.
+
+Anton (anton.woff2)
+  Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  https://scripts.sil.org/OFL
+
+Barlow Condensed SemiBold (barlow.woff2)
+  Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  http://scripts.sil.org/OFL
+
+Plus Jakarta Sans (jakarta-400.woff2)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  
+  https://scripts.sil.org/OFL
+
+Plus Jakarta Sans (jakarta-400-tr.woff2)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  
+  https://scripts.sil.org/OFL
+
+Plus Jakarta Sans SemiBold (jakarta-600.woff2)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  
+  https://scripts.sil.org/OFL
+
+Plus Jakarta Sans SemiBold (jakarta-600-tr.woff2)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  
+  https://scripts.sil.org/OFL
+
+Plus Jakarta Sans ExtraBold (jakarta-800.woff2)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  
+  https://scripts.sil.org/OFL
+
+Plus Jakarta Sans ExtraBold (jakarta-800-tr.woff2)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  
+  https://scripts.sil.org/OFL
