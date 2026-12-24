@@ -47,14 +47,47 @@
     else dugmeKopyala(d, d.dataset.kopyalaMetin, `${d.dataset.kopyalaMetin} yaz`);
   });
 
-  /* ---- Çay bardağı: iş ilerledikçe çay iner, bitince yenisi gelir ---- */
+  /* ---- 3B kareler: Blender'da çizilmiş hareketin resimleri. Çözülmüş hâlleri saklanmaz, telefonun belleği dolmasın. ---- */
+  const azVeri = () => sakin || navigator.connection?.saveData;
+  /* Kareler sıkışık durur, yalnız sıradaki dördü çözülür: hem bellek şişmez hem kaydırma takılmaz */
+  async function kareIndir(t) {
+    const n = +t.dataset.kare, veri = [], pencere = new Map();
+    let sira = 0;
+    const isci = async () => {
+      while (sira < n) {
+        const i = sira++, r = veri[i] = new Image();      // fetch değil: güvenlik kuralı (CSP) yalnız resme izin verir
+        await new Promise((ol, olmaz) => { r.onload = ol; r.onerror = olmaz; r.src = `${t.dataset.yol}${String(i).padStart(2, '0')}.webp${t.dataset.surum}`; });
+      }
+    };
+    try { await Promise.all([isci(), isci(), isci(), isci()]); } catch { return null; }
+    const coz = i => {
+      if (!pencere.has(i)) {
+        const o = { b: null };
+        pencere.set(i, o);
+        o.soz = veri[i].decode().then(() => { o.b = veri[i]; }, () => {});
+      }
+      return pencere.get(i);
+    };
+    return {
+      n,
+      al(i) {
+        const kalan = [0, 1, 2, 3].map(k => (i + k) % n);
+        for (const k of [...pencere.keys()]) if (!kalan.includes(k)) pencere.delete(k);
+        kalan.forEach(coz);
+        return pencere.get(i).b;
+      },
+      async bekle(i) { this.al(i); await pencere.get(i).soz; return this.al(i); }
+    };
+  }
+
+  /* ---- Çay bardağı: tabağıyla döndükçe çay iner, bitince yenisi gelir ---- */
   function kahraman(bolum) {
     const sahne = sec('[data-sahne]', bolum), ic = sec('.sahne-ic', sahne), kanvas = sec('.cay-kanvas', ic), c = kanvas.getContext('2d');
     const resim = sec('.cay-resim', ic), tel = sec('.tel', ic), telResim = sec('img', tel), cizgi = sec('.cizgi', ic);
     const masa = sec('[data-masa]', bolum), durum = sec('[data-durum]', masa), dugme = sec('[data-gercek]', bolum), itiraf = sec('[data-itiraf]', bolum);
     const n = +sahne.dataset.kare, [x0, y0, x1, y1] = sahne.dataset.kutu.split(',').map(Number);
     const kareler = [];
-    let seviye = 0, mesgul = false, ceviriyor = false, gorunur = true, telAcik = false, bardak = 1, sira = 0, sonYudum = 0;
+    let seviye = 0, mesgul = false, ceviriyor = false, gorunur = true, telAcik = false, istek = false, bardak = 1, sira = 0, sonYudum = 0;
     const ISLER = [['Ben Remö, kopyasıyım.', 'Metni yazıyorum…', 'Sesi okuyorum…', 'Kapağı çiziyorum…', 'Altyazıyı diziyorum…', 'Son kez izliyorum…'], ['Sıradakine geçtim…', 'Yeni metni yazıyorum…', 'Sesi okuyorum…', 'Kapağı çiziyorum…', 'Son kez izliyorum…']];
 
     const hal = h => { masa.dataset.hal = h; };
@@ -67,7 +100,10 @@
         if (!sakin && masa.dataset.hal !== 'dinle') { hal('konus'); setTimeout(() => masa.dataset.hal === 'konus' && hal('yaz'), 1200); }
       }, 180);
     }
+    let uc = null;      // gerçek zamanlı bardak (bardak3b.js); yoksa ya da yavaşsa kareler çalışır
+    const cay = () => 1 - seviye / (n - 1);
     function ciz() {
+      if (uc) { uc.su(cay()); return; }
       const a = Math.floor(seviye), f = seviye - a;
       if (!kareler[a]) return;
       c.globalAlpha = 1;
@@ -85,7 +121,7 @@
       requestAnimationFrame(adim);
     });
     async function yudum() {
-      if (mesgul || ceviriyor || telAcik || kareler.length < n) return;
+      if (mesgul || ceviriyor || telAcik || (!uc && kareler.length < n)) return;
       mesgul = true;
       sonYudum = performance.now();
       if (seviye >= n - 1) await tazele();
@@ -93,19 +129,24 @@
         const isler = ISLER[Math.min(bardak - 1, 1)];
         const hedef = Math.min(n - 1, Math.round(seviye) + 2);
         if (hedef < n - 1) soyle(isler[Math.min(++sira, isler.length - 1)]);      // iş sırası başa sarmaz, son işte kalır
+        uc?.yudum();
         await kay(hedef, sakin ? 1 : 900);
         if (hedef === n - 1 && !telAcik) soyle(bardak % 2 ? 'Video hazır. Bir bardak daha?' : 'Bu da hazır. Tazeleyeyim mi?');
       }
       mesgul = false;
     }
     async function tazele() {
-      ic.classList.add('git');
-      await bekle(sakin ? 1 : 720);
+      const u = uc;
+      if (u) await u.gonder();
+      else { ic.classList.add('git'); await bekle(sakin ? 1 : 720); }
       seviye = 0;
       ciz();
-      ic.classList.replace('git', 'gelecek');
-      void ic.offsetWidth;
-      ic.classList.replace('gelecek', 'gel');
+      if (u) u.getir();
+      else {
+        ic.classList.replace('git', 'gelecek');
+        void ic.offsetWidth;
+        ic.classList.replace('gelecek', 'gel');
+      }
       bardak++;
       sira = 0;
       if (!telAcik) soyle(`${bardak}. bardak. ${ISLER[1][0]}`);
@@ -113,21 +154,48 @@
       ic.classList.remove('gel');
     }
     async function yukle() {
-      if (kareler.length) return;
+      if (uc || kareler.length) return;
       const l = await Promise.all([...Array(n).keys()].map(async i => {
         const r = new Image();
         r.src = `${sahne.dataset.yol}cay-${String(i).padStart(2, '0')}.webp${new URL(resim.src).search}`;
         await r.decode();
         return r;
       })).catch(() => []);
-      if (l.length < n) return;
+      if (uc || l.length < n) return;
       kareler.push(...l);
       c.drawImage(resim, 0, 0, kanvas.width, kanvas.height);
       ciz();
       sonYudum = performance.now();
     }
+    const dugmeyi = acik => { dugme.setAttribute('aria-pressed', acik); sec('span', dugme).textContent = acik ? 'Çayımı geri ver' : 'Bu bardak gerçek mi?'; };
+    /* 3B varken: bardak tel kafese çözülür, içinden kopyası çıkar, ikisi yeniden kurulur */
+    async function kopyaCikar() {
+      ceviriyor = true;
+      telAcik = !telAcik;
+      davetBitti();
+      dugmeyi(telAcik);
+      if (telAcik) bolum.classList.add('ikili');      // geri dönerken yazı, bardak yerine oturunca gelir
+      ic.classList.toggle('cift', telAcik);
+      itiraf.classList.remove('var');
+      soyle(telAcik ? 'Kopyasını çıkarıyorum…' : 'Topluyorum…');
+      const b = masa.getBoundingClientRect(), s = sahne.getBoundingClientRect(), t = ic.getBoundingClientRect(), yan = b.right < innerWidth * .7;
+      await uc?.kopya(telAcik, { sol: (yan ? b.right : 0) - t.left, sag: Math.min(innerWidth, s.right) - t.left, ust: (yan ? Math.max(s.top, 0) + 90 : s.top + 84) - t.top, alt: (yan ? s.bottom - 110 : dugme.getBoundingClientRect().top + 14) - t.top });
+      bolum.classList.toggle('ikili', telAcik);
+      if (istek) { istek = false; if (uc) return kopyaCikar(); }      // sıra sürerken basıldıysa şimdi tersine döner
+      if (telAcik) {
+        itiraf.textContent = 'Fotoğraf sandın, değil mi? İkisini de yapay zekânın yazdığı kod çiziyor. Çevir, bak.';
+        itiraf.classList.add('var');
+        soyle('Hangisi seninkiydi?');
+      } else { itiraf.textContent = ''; soyle('Çayın aynen duruyor.'); }
+      sonYudum = performance.now();
+      ceviriyor = false;
+    }
     async function gercekMi() {      /* yudum sürerken de çalışır, yoksa basış boşa gider */
-      if (ceviriyor) return;
+      if (ceviriyor) {
+        if (uc && !tel.classList.contains('acik')) { istek = !istek; dugmeyi(telAcik !== istek); }
+        return;
+      }
+      if (uc && !tel.classList.contains('acik')) { kopyaCikar(); return; }
       ceviriyor = true;
       if (!telResim.src) { telResim.src = telResim.dataset.src; await telResim.decode().catch(() => {}); }
       telAcik = !telAcik;
@@ -146,15 +214,66 @@
       ceviriyor = false;
     }
     dugme.addEventListener('click', gercekMi);
-    sec('[data-yudum]', ic).addEventListener('click', async () => { await yukle(); yudum(); });
-    new IntersectionObserver(g => { gorunur = g[0].isIntersecting; }, { threshold: .25 }).observe(sahne);
+    /* Tut, çevir: bardak parmağı izler, bırakınca döner ve durur. Kısa dokunuş bir yudumdur. */
+    const tut = sec('[data-yudum]', ic), davetBitti = () => ic.classList.remove('davet');
+    let bas = null, cekildi = false;
+    tut.addEventListener('pointerdown', o => { cekildi = false; bas = uc ? { x: o.clientX, son: o.clientX } : null; uc?.tut(); });
+    tut.addEventListener('pointermove', o => {
+      if (!uc) return;
+      if (!bas) { if (o.pointerType === 'mouse') uc.bak(o.movementX); return; }
+      if (!cekildi && Math.abs(o.clientX - bas.x) < 6) return;
+      if (!cekildi) { cekildi = true; davetBitti(); try { tut.setPointerCapture(o.pointerId); } catch { /* işaretçi çoktan bırakıldı */ } }
+      uc.cek((o.clientX - bas.son) / ic.clientWidth);
+      bas.son = o.clientX;
+      sonYudum = performance.now();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(a => tut.addEventListener(a, () => { if (bas) { bas = null; uc?.birak(); } }));
+    tut.addEventListener('click', async () => {
+      if (cekildi) { cekildi = false; return; }
+      uc?.egme();      /* telefonu eğme izni yalnız dokununca istenir */
+      if (uc && telAcik) { uc.firlat(); return; }
+      if (!uc) await yukle();
+      yudum();
+    });
+    new IntersectionObserver(g => { gorunur = g[g.length - 1].isIntersecting; uc?.gorunur(gorunur); }, { threshold: .12 }).observe(sahne);
+    document.addEventListener('visibilitychange', () => uc?.gorunur(gorunur && !document.hidden));
 
-    if (!sakin && !navigator.connection?.saveData) {
+    /* Üçüncü boyut sayfa açıldıktan sonra gelir. Açılamazsa ya da telefon yetişemezse false döner, kareler kalır. */
+    async function ucBoyut() {
+      const t = sec('[data-uc]', ic);
+      if (!t || !window.WebGL2RenderingContext) return false;
+      try {
+        if (!window.bardak3b) await new Promise((ol, kal) => document.head.append(Object.assign(document.createElement('script'), { src: t.dataset.betik, onload: ol, onerror: kal })));
+        const desen = new Image();
+        desen.src = t.dataset.desen;
+        await desen.decode();
+        const u = await window.bardak3b(t, desen, { su: cay(), vazgec: () => {
+          uc = null;
+          istek = false;
+          ic.classList.remove('uc', 'davet', 'cift');
+          bolum.classList.remove('ikili');
+          if (telAcik) { telAcik = false; dugme.setAttribute('aria-pressed', false); sec('span', dugme).textContent = 'Bu bardak gerçek mi?'; itiraf.classList.remove('var'); }
+          yukle();
+        } });
+        if (!u) return false;
+        while (mesgul || ceviriyor || telAcik) await bekle(120);
+        uc = u;
+        uc.su(cay());
+        uc.gorunur(gorunur && !document.hidden);
+        ic.classList.add('uc', 'davet');
+        uc.selam();
+        setTimeout(davetBitti, 9000);
+        return true;
+      } catch { return false; }
+    }
+    if (!azVeri()) {
+      /* Sayfanın tamamını değil, yalnız bardağın resmini bekler: yavaş bağlantıda da gelsin */
       const basla = () => setTimeout(async () => {
-        await yukle();
-        setInterval(() => { if (gorunur && !document.hidden && !telAcik && performance.now() - sonYudum > (seviye >= n - 1 ? 3600 : 4600)) yudum(); }, 400);
-      }, 900);
-      document.readyState === 'complete' ? basla() : addEventListener('load', basla, { once: true });
+        if (!await ucBoyut()) await yukle();
+        sonYudum = performance.now();
+        setInterval(() => { if (gorunur && !document.hidden && !telAcik && !bas && performance.now() - sonYudum > (uc ? 6500 : seviye >= n - 1 ? 3600 : 4600)) yudum(); }, 400);
+      }, 30);
+      resim.decode().then(basla, basla);
     }
 
     /* Kelime kutusu */
@@ -297,6 +416,44 @@
     }).catch(() => {});
   }
 
+  /* ---- Afişlerdeki 3B hareket: yaklaşınca iner, görününce oynar. Tel kafes sürekli döner, ötekiler bir kez oynayıp durur. ---- */
+  function oynat(t) {
+    if (azVeri()) return;
+    const c = t.getContext('2d'), dongu = t.dataset.hareket === 'kopya', FPS = 20;
+    let film = null, gorunur = false, kosuyor = false, t0 = 0, son = -1, bitti = false;
+    const ciz = i => { const b = i === son || film.al(i); if (b && i !== son) { son = i; c.drawImage(b, 0, 0, t.width, t.height); } return b; };
+    const adim = z => {
+      if (!gorunur) { kosuyor = false; return; }
+      const i = Math.max(0, Math.floor((z - t0) / 1000 * FPS));
+      if (!dongu && i >= film.n - 1) {
+        if (ciz(film.n - 1)) { kosuyor = false; bitti = true; t.classList.add('durdu'); return; }
+      } else ciz(i % film.n);
+      requestAnimationFrame(adim);
+    };
+    function basla() {
+      if (kosuyor || !gorunur || !film || bitti) return;
+      kosuyor = true;
+      t0 = performance.now() + (dongu ? -Math.max(0, son) * 1000 / FPS : 350);
+      requestAnimationFrame(adim);
+    }
+    const basaSar = async () => { if (await film.bekle(0) && !kosuyor) { ciz(0); t.classList.add('hazir'); } };
+    const yakin = new IntersectionObserver(async g => {
+      if (!g.some(x => x.isIntersecting)) return;
+      yakin.disconnect();
+      film = await kareIndir(t);
+      if (!film) return;
+      await basaSar();
+      basla();
+    }, { rootMargin: '700px 0px' });
+    yakin.observe(t);
+    new IntersectionObserver(g => {
+      const v = g[g.length - 1];
+      gorunur = v.isIntersecting && v.intersectionRatio >= (dongu ? .05 : .5);
+      if (!v.isIntersecting && bitti) { bitti = false; t.classList.remove('durdu'); basaSar(); }      /* ekrandan çıkınca başa sar, dönünce yine oynar */
+      basla();
+    }, { threshold: [0, .05, .5] }).observe(t);
+  }
+
   /* ---- Sohbet: görününce sırayla düşer ---- */
   function sohbet(l) {
     if (sakin) return;
@@ -311,4 +468,5 @@
   hepsi('[data-tarif]').forEach(tarif);
   hepsi('[data-sohbet]').forEach(sohbet);
   hepsi('[data-ikizle]').forEach(ikizle);
+  hepsi('canvas.hareket').forEach(oynat);
 })();

@@ -1,4 +1,4 @@
-:root{--pembe:#f37f89;--turkuaz:#18b7a8;--murdum:#3d022d;--sari:#f1af2f}
+:root{--mavi:#619beb;--pembe:#f37f89;--turkuaz:#18b7a8;--murdum:#3d022d;--sari:#f1af2f}
 /* Renk değişkenlerini (--sari, --pembe, --turkuaz, --murdum) kur.py çizimlerin kâğıdından ölçüp en üste yazar. */
 @font-face{font-family:Anton;src:url(yazi/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;src:url(yazi/barlow.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -32,6 +32,7 @@ summary:focus-visible{outline-offset:-7px}
 .sari{background:var(--sari);--golge:#a06d04}
 .pembe{background:var(--pembe);--golge:#97323e}
 .turkuaz{background:var(--turkuaz);--golge:#026a64}
+.mavi{background:var(--mavi);--golge:#2a5cb0}
 .murdum{background:var(--murdum);--golge:#1c0015;--odak:#fff;color:#fff}
 
 /* Üst şerit */
@@ -74,7 +75,17 @@ summary:focus-visible{outline-offset:-7px}
 .cizgi.tara{animation:tara 1.5s cubic-bezier(.5,0,.4,1)}
 .cizgi.tara.geri{animation-direction:reverse}
 @keyframes tara{0%{top:0;opacity:1}96%{opacity:1}100%{top:100%;opacity:0}}
-.sahne-ic>.bardak-dokun{inset:auto;left:53%;top:4%;width:24%;height:56%;border:0;background:none;padding:0}
+.sahne-ic>.bardak-dokun{inset:auto;left:46%;top:2%;width:36%;height:58%;border:0;background:none;padding:0}
+/* Gerçek zamanlı bardak: hazır olunca duran çizimin üstüne açılır, yoksa hiç görünmez */
+.sahne-ic>.uc-kanvas{opacity:0;transition:opacity .35s;pointer-events:none}
+.sahne-ic.uc>.uc-kanvas{opacity:1}
+.sahne-ic.uc>.bardak-dokun{touch-action:pan-y;cursor:grab}
+.sahne-ic.uc>.bardak-dokun:active{cursor:grabbing}
+.sahne-ic.cift>.bardak-dokun{left:14%;width:72%;height:66%}
+.sahne-ic>.ipucu{inset:auto;left:18%;top:40%;width:auto;height:auto;display:flex;align-items:center;gap:7px;font:600 17px/1 Barlow,sans-serif;white-space:nowrap;color:var(--murekkep);opacity:0;transition:opacity .4s;pointer-events:none}
+.ipucu svg{width:38px;height:16px}
+.sahne-ic.davet>.ipucu{opacity:1}
+.giris{transition:opacity .3s}
 .giris{grid-row:3;grid-column:1;z-index:3;width:48vw;max-width:230px;padding:22px 0 0 var(--kenar);font-size:min(4.5vw,19px);font-weight:600;line-height:1.36;text-wrap:balance}
 .gercek-satir{grid-row:3;grid-column:1;z-index:3;align-self:end;justify-self:start;margin:0 0 3vw var(--kenar)}
 .gercek{display:flex;align-items:center;gap:8px;border:0;background:#fff;padding:0 14px 1px 10px;min-height:44px;font:600 18px/1 Barlow,sans-serif;box-shadow:-5px 6px 0 var(--golge);transition:transform .12s,box-shadow .12s}
@@ -82,6 +93,8 @@ summary:focus-visible{outline-offset:-7px}
 .gercek:active{transform:translate(-4px,5px);box-shadow:-1px 1px 0 var(--golge)}
 .itiraf{grid-row:3;grid-column:1;z-index:3;align-self:end;justify-self:start;width:46vw;max-width:300px;margin:0 0 calc(3vw + 56px) var(--kenar);font:600 19px/1.2 Barlow,sans-serif;text-wrap:balance;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .itiraf.var{opacity:1;transform:none}
+.kahraman.ikili .giris{opacity:0}
+.kahraman.ikili .itiraf{align-self:start;width:auto;max-width:min(88vw,440px);margin:14px var(--kenar) 0}
 
 .masa{grid-row:4;grid-column:1;z-index:4;padding:0 var(--kenar)}
 .masa-ust{display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;margin-top:-36px;padding-right:6px;pointer-events:none}   /* telefonda "Bu bardak gerçek mi?" düğmesinin üstüne biniyor */
@@ -140,6 +153,10 @@ summary:focus-visible{outline-offset:-7px}
 .cizim{position:relative;z-index:1;display:block;width:100%;pointer-events:none}
 .cizim-ic{position:absolute;display:block;transition:transform .6s var(--egri)}
 .cizim-ic img{width:100%;height:auto}
+/* 3B hareket: duran resmin üstündeki tuval. Kareler hazır olana kadar görünmez, betik yoksa resim zaten tamdır. */
+.hareket{position:absolute;opacity:0;transition:opacity .25s}
+.hareket.hazir{opacity:1}
+.hareket.hazir~.buhar{opacity:0;transition:opacity .3s}.hareket.durdu~.buhar{opacity:1}
 /* Kopya, tarama çizgisinin arkasından çıkar: örtü yukarıdan aşağı kalkar. Betik yoksa örtü hiç görünmez, resim tamdır. */
 .ortu{position:absolute;display:none}
 .ikizleniyor .ortu{display:block;clip-path:inset(calc(var(--p,0)*100%) 0 0 0)}
@@ -147,6 +164,7 @@ summary:focus-visible{outline-offset:-7px}
 .ikizleniyor.suruyor .ikiz-cizgi{opacity:1}
 .r-kopya{height:81vw;margin-top:-4vw}.r-kopya .cizim-ic{width:116vw;right:-4vw;top:0}
 .r-seker{height:63vw}.r-seker .cizim-ic{width:132vw;right:-9vw;top:-17vw}
+.r-tepsi{height:72vw}.r-tepsi .cizim-ic{width:138vw;right:-20vw;top:-11vw}
 .r-demlik{height:76vw}.r-demlik .cizim-ic{width:120vw;right:-5vw;top:-10vw}
 @media(hover:hover){.poster:hover .kelime-etiket{transform:rotate(-1.6deg) translate(4px,-5px)}.poster:hover .cizim-ic{transform:scale(1.015)}.dugme:not(.cizgili):hover{background:#4a1a41}.dugme.oyna:hover{background:#ffd06a}.gercek:hover{background:#fff3d6}}
 
@@ -332,6 +350,8 @@ dt:first-child{margin-top:0}
   .gercek-satir{grid-row:4;justify-self:end;margin:0 var(--kenar) 64px 0}
   .gercek{min-height:50px;font-size:21px;padding:0 18px 1px 13px}
   .itiraf{grid-row:4;justify-self:end;text-align:right;margin:0 var(--kenar) 0 0;font-size:22px;max-width:none;width:auto}
+  .kahraman.ikili .itiraf{grid-row:3;justify-self:start;text-align:left;margin:clamp(18px,3vh,34px) var(--kenar) 0;max-width:min(24em,38vw)}
+  .sahne-ic>.ipucu{left:55%;top:59.5%;color:#fff;font-size:20px}
   .masa{grid-row:4;align-self:end;margin-top:-84px;width:calc(min(560px,52vw) + 2*var(--kenar))}
   .masa-ust{margin-top:0;padding-right:22px}
   .av{width:146px}
@@ -343,7 +363,7 @@ dt:first-child{margin-top:0}
 
   .dersler{display:grid;grid-template-columns:1fr 1fr}
   .poster,.poster:first-child,.poster.tek{min-height:min(52vw,780px)}
-  .poster:not(:first-child):not(.tek){min-height:max(640px,min(52vw,780px))}      /* tablette yazı çizimin üstüne binmesin */
+  .poster:not(:first-child):not(.tek){min-height:max(680px,min(55vw,830px))}      /* tablette yazı çizimin üstüne binmesin */
   .poster:first-child,.poster.tek{grid-column:1/-1}
   .cizim{position:absolute;right:0;bottom:0;height:auto;margin:0;aspect-ratio:1600/1164;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
   .cizim .cizim-ic{width:100%;right:0;top:auto;bottom:0}
@@ -354,9 +374,10 @@ dt:first-child{margin-top:0}
   .cip{font-size:20px}
   .poster:first-child .cizim,.poster.tek .cizim{width:min(68vw,1060px)}
   .poster:not(:first-child):not(.tek) .cizim{width:52vw;max-width:900px}
-  .poster:not(.tek) .r-seker .cizim-ic{bottom:-12%}
-  .poster:not(.tek) .r-demlik .cizim-ic{bottom:-15%;width:96%}
+  .poster:not(.tek) .r-seker .cizim-ic{bottom:-15%;right:-7%}
+  .poster:not(.tek) .r-demlik .cizim-ic{bottom:-17%;right:-3%;width:92%}
   .poster:not(:first-child):not(.tek) .poster-kisa{max-width:14em}
+  .poster:not(:first-child):not(.tek) strong{font-size:clamp(27px,2.8vw,46px);text-wrap:balance}
 
   .nasil{padding-top:96px;padding-bottom:104px}
   .nasil-ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-rows:auto 1fr;gap:36px 64px;max-width:1240px}
