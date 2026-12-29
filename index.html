@@ -22,9 +22,9 @@
 <link rel="icon" href="simge.svg">
 <link rel="apple-touch-icon" href="simge-180.png">
 <link rel="preload" href="yazi/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20ed54cf">
-<link rel="stylesheet" href="kartlar.css?v=20ed54cf">
-<script src="site.js?v=20ed54cf" defer></script>
+<link rel="stylesheet" href="site.css?v=88e6b8de">
+<link rel="stylesheet" href="kartlar.css?v=88e6b8de">
+<script src="site.js?v=88e6b8de" defer></script>
 </head>
 <body>
 <a class="atla" href="#ana">Kapağı geç</a>
@@ -55,11 +55,43 @@
             <label for="kelime">Videodaki kelimeyi yaz, sayfasını açayım.</label>
             <div class="satir"><input id="kelime" type="text" placeholder="ör. AVATAR" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"><button type="submit">Aç</button></div>
             <p class="cevap" data-cevap role="status"></p>
-            <p class="kelimeler" data-kelimeler><!-- kelimeler: kur.py yazar --><a href="avatar/">AVATAR</a><a href="oyun/">OYUN</a><a href="site/">SİTE</a><a href="tarif/">TARİF</a><!-- /kelimeler --></p>
+            <p class="kelimeler" data-kelimeler><!-- kelimeler: kur.py yazar --><a href="remo/">REMÖ</a><a href="sesim/">SESİM</a><a href="avatar/">AVATAR</a><a href="tarif/">TARİF</a><a href="oyun/">OYUN</a><a href="site/">SİTE</a><!-- /kelimeler --></p>
           </form>
         </section>
         <section class="grup" id="egitimler" tabindex="-1"><h3>Eğitimlerimiz</h3><div class="sira">
 <!-- dersler: kur.py yazar -->
+          <article class="kart k-remo acik-kart orta" id="remo" data-kart aria-label="REMÖ">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-remo" aria-label="REMÖ, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/kagit.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">REMÖ</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-remo" data-arka>
+                <img class="kucuk" src="gorsel/kagit.webp" alt="" loading="lazy">
+                <h4>Kendi karakterini çizdir</h4>
+                <p>Fotoğrafını ver, yapay zekân seni kodla çizsin, senin sesinle konuşsun.</p>
+                <a class="oyna" href="remo/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
+          <article class="kart k-sesim orta" id="sesim" data-kart aria-label="SESİM">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-sesim" aria-label="SESİM, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/mikrofon.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">SESİM</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-sesim" data-arka>
+                <img class="kucuk" src="gorsel/mikrofon.webp" alt="" loading="lazy">
+                <h4>Klon sesini yap</h4>
+                <p>Sesini bir kez kaydet, sonra yazdığın metni klon sesin okusun.</p>
+                <a class="oyna" href="sesim/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
           <article class="kart k-avatar kesik" id="avatar" data-kart aria-label="AVATAR">
             <div class="kart-ic">
               <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-avatar" aria-label="AVATAR, kartı çevir">
@@ -73,6 +105,22 @@
                 <h4>Konuşan kopyanı kur</h4>
                 <p>Hazır klasörü yapay zekâna ver, kurulumu o yapsın.</p>
                 <a class="oyna" href="avatar/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
+          <article class="kart k-tarif" id="tarif" data-kart aria-label="TARİF">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-tarif" aria-label="TARİF, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/tarif.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">TARİF</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-tarif" data-arka>
+                <img class="kucuk" src="gorsel/tarif.webp" alt="" loading="lazy">
+                <h4>Hatayı düzeltip geçme, kural yap</h4>
+                <p>Boş tarifi doldur, yapay zekâna vereceğin hazır metni kopyala.</p>
+                <a class="oyna" href="tarif/" draggable="false">Dersi aç</a>
               </div>
             </div>
           </article>
@@ -105,22 +153,6 @@
                 <h4>Siteni o yapsın, sen denetle</h4>
                 <p>Hazır klasörü yapay zekâna ver, tek sayfalık siteni çıkarsın.</p>
                 <a class="oyna" href="site/" draggable="false">Dersi aç</a>
-              </div>
-            </div>
-          </article>
-          <article class="kart k-tarif" id="tarif" data-kart aria-label="TARİF">
-            <div class="kart-ic">
-              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-tarif" aria-label="TARİF, kartı çevir">
-                <span class="resim"><i></i></span>
-                <span class="sanat"><img src="gorsel/tarif.webp" alt="" loading="lazy"></span>
-                <span class="kart-ad">TARİF</span>
-                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-              <div class="yuz arka" id="arka-tarif" data-arka>
-                <img class="kucuk" src="gorsel/tarif.webp" alt="" loading="lazy">
-                <h4>Hatayı düzeltip geçme, kural yap</h4>
-                <p>Boş tarifi doldur, yapay zekâna vereceğin hazır metni kopyala.</p>
-                <a class="oyna" href="tarif/" draggable="false">Dersi aç</a>
               </div>
             </div>
           </article>

@@ -57,7 +57,7 @@
 
   /* ---- Çember (bilgisayar): sayfa ve büyüyen kart sabit durur, öbür kartlar arkada döner.
      Fare ortadaki kartın üstündeyken hiçbir şey dönmez. Yanına geçince o yandaki kart ortaya gelir; fare orada kaldıkça sıradakiler gelir. ---- */
-  const N = kartlar.length, ADIM = 360 / N, rad = Math.PI / 180, YAYIK = .72 * Math.min(1.12, Math.max(1, Math.sin(72 * rad) / Math.sin(ADIM * rad))) /* beşten çok kartta yandaki kartın adı açıkta kalsın */, buyume = kartlar.map(() => 0), ILK = 150, ARA = 1200;
+  const N = kartlar.length, ADIM = 360 / N, rad = Math.PI / 180, YAYIK = .72 * Math.min(1.22, Math.max(1, Math.sin(72 * rad) / Math.sin(ADIM * rad))) /* beşten çok kartta yandaki kartın adı açıkta kalsın */, buyume = kartlar.map(() => 0), ILK = 150, ARA = 1200;
   let W = 0, w = 1, k0 = 0, aci0 = 0, aci = 0, secili = false, buyuk = .35, son = null, cik = 0, yon = 0, don = 0, tur = 0, geldi = 0, cemberKare = 0, cemberAn = 0;
   const yer = (j, a, g) => { const t = (j * ADIM + a) * rad, on = (Math.cos(t) + 1) / 2; return { x: YAYIK * w * Math.sin(t) * (1 - g), y: -.56 * w * (1 - on), on, s: (.5 + .2 * on) * (1 - g) + g, t }; };
   const buyukluk = j => (j === k0 ? buyuk : 0);
@@ -130,8 +130,9 @@
   const adli = i => { for (const o of document.images) o.style.viewTransitionName = o === i ? 'nesne' : ''; };
   for (const kart of kartlar) sec('a', kart).addEventListener('click', () => adli(sec('.kucuk', kart)));
   addEventListener('pageshow', o => { if (o.persisted) adli(null); });
-  const donus = () => { const k = kartlar.find(k => '#' + k.id === location.hash); if (!k) return; hedef = su = 1; if (halka) { scrollTo(0, yol); getir(kartlar.indexOf(k), false); } else scrollBy(0, k.getBoundingClientRect().top + k.offsetHeight / 2 - innerHeight / 2); ciz(performance.now()); return k; };
+  const donus = () => { const g = [...document.querySelectorAll('.grup')].find(g => '#' + g.id === location.hash), k = g && halka ? sec('.kart', g) : kartlar.find(k => '#' + k.id === location.hash); if (!k && !g) return;      /* adres bir kartı ya da bölümü (/#egitimler) gösteriyorsa kapakta kalma */
+    hedef = su = 1; if (halka) { scrollTo(0, yol); getir(kartlar.indexOf(k), false); } else { scrollTo(0, yol); ciz(performance.now()); scrollBy(0, g ? g.getBoundingClientRect().top - 20 : k.getBoundingClientRect().top + k.offsetHeight / 2 - innerHeight / 2); } ciz(performance.now()); return g || k; };
   kur(); document.fonts?.ready.then(olc);
-  const donen = donus(); if (donen) { adli(sec('.sanat img', donen)); let elle = 0; for (const o of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(o, () => { elle = 1; }, { once: true, passive: true }); addEventListener('load', () => { if (!elle) donus(); setTimeout(() => adli(null), 900); }, { once: true }); }
+  const donen = donus(); if (donen) { if (kartlar.includes(donen)) adli(sec('.sanat img', donen)); let elle = 0; for (const o of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(o, () => { elle = 1; }, { once: true, passive: true }); addEventListener('load', () => { if (!elle) donus(); setTimeout(() => adli(null), 900); }, { once: true }); }
   addEventListener('hashchange', donus); for (const t of ['pageswap', 'pagereveal']) addEventListener(t, o => { const v = o.viewTransition; if (v) for (const s of [v.ready, v.finished, v.updateCallbackDone]) s?.catch(() => { /* geçiş yarıda kesildi: sayfa geçişsiz açılır */ }); });
 })();

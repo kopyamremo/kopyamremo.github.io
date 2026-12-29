@@ -1,11 +1,15 @@
 /* kur.py yazar, elle değiştirme: dersler/gorunum.toml */
+.k-remo{--r1:#b7e04a;--r2:#3f9d57;--gunes:#f2ff9a;--yazi:#2a0a24;--vurgu:#2a0a24;--en:84cqw;--sol:12cqw;--alt:15cqw;--kw:48cqw;--ks:1cqw;--kb:8cqw}
+.k-sesim{--r1:#3f7dff;--r2:#1c2390;--gunes:#8fd0ff;--yazi:var(--krem);--vurgu:var(--cay);--en:108cqw;--sol:-4cqw;--alt:17cqw;--kw:76cqw;--ks:-3cqw;--kb:3cqw}
 .k-avatar{--r1:#a437b8;--r2:#3d1375;--gunes:#ff8b3a;--yazi:var(--krem);--vurgu:var(--cay);--en:84cqw;--sol:25cqw;--alt:-3cqw;--kw:52cqw;--ks:-3cqw;--kb:0cqw}
+.k-tarif{--r1:#d32f68;--r2:#7a1656;--gunes:#ff8a5c;--yazi:var(--krem);--vurgu:var(--cay);--en:98cqw;--sol:9cqw;--alt:10cqw;--kw:64cqw;--ks:-9cqw;--kb:-9cqw}
 .k-oyun{--r1:#ffc04a;--r2:#f4702d;--gunes:#ffe08a;--yazi:#2a0a24;--vurgu:#2a0a24;--en:112cqw;--sol:-5cqw;--alt:22cqw;--kw:88cqw;--ks:-12cqw;--kb:5cqw}
 .k-site{--r1:#0d8a86;--r2:#0a3f63;--gunes:#35d0b8;--yazi:var(--krem);--vurgu:var(--cay);--en:106cqw;--sol:2cqw;--alt:21cqw;--kw:84cqw;--ks:-10cqw;--kb:3cqw}
-.k-tarif{--r1:#d32f68;--r2:#7a1656;--gunes:#ff8a5c;--yazi:var(--krem);--vurgu:var(--cay);--en:98cqw;--sol:9cqw;--alt:10cqw;--kw:64cqw;--ks:-9cqw;--kb:-9cqw}
 @media (max-width:700px),(max-aspect-ratio:4/5){
+  .k-remo{--en:58cqw;--sol:38cqw;--alt:9cqw;--kw:30cqw;--ks:3cqw;--kb:2cqw}
+  .k-sesim{--en:68cqw;--sol:31cqw;--alt:8cqw;--kw:46cqw;--ks:1cqw;--kb:1cqw}
   .k-avatar{--en:56cqw;--sol:46cqw;--alt:-3cqw;--kw:33cqw;--ks:-3cqw;--kb:0cqw}
+  .k-tarif{--en:66cqw;--sol:38cqw;--alt:5cqw;--kw:36cqw;--ks:-9cqw;--kb:-9cqw}
   .k-oyun{--en:78cqw;--sol:27cqw;--alt:12cqw;--kw:56cqw;--ks:-9cqw;--kb:-7cqw}
   .k-site{--en:70cqw;--sol:34cqw;--alt:11cqw;--kw:56cqw;--ks:-9cqw;--kb:-7cqw}
-  .k-tarif{--en:66cqw;--sol:38cqw;--alt:5cqw;--kw:36cqw;--ks:-9cqw;--kb:-9cqw}
 }

@@ -198,3 +198,4 @@ html:not(.dal) .dunya::before{content:"";position:absolute;inset:100lvh 0 0;back
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Kart ile ders sayfası arasında geçiş. İzni sayfaların başındaki <style> verir: burada dururken tarayıcı dosya inmeden karar verip geçişi iptal edebiliyordu */
 ::view-transition-group(nesne){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.grup{scroll-margin-top:20px}      /* /#egitimler: tarayıcının kendi inişi de betikle aynı yere gelsin */

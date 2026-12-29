@@ -19,6 +19,16 @@
     if (d.matches('[data-kopyala]')) dugmeKopyala(d, sec('code', d.parentElement).textContent); else dugmeKopyala(d, location.href.split('#')[0], 'Kopyalanamadı');
   });
 
+  /* ---- Konuşan örnek: ekrana gelince iner ve oynar, çıkınca durur. Hareketi azalt ayarında ya da açılmazsa alttaki resim kalır ---- */
+  for (const v of sakin || !window.IntersectionObserver ? [] : hepsi('[data-dongu]')) {
+    const d = sec('[data-durdur]', v.parentElement); let elle = false;
+    const oyna = () => { if (elle) return; if (!v.src) v.src = v.dataset.dongu; v.play().catch(() => { /* tarayıcı izin vermedi: resim kalır */ }); };
+    v.muted = true; v.addEventListener('playing', () => { v.classList.add('oynuyor'); d.hidden = false; }); v.addEventListener('error', () => { v.classList.remove('oynuyor'); d.hidden = true; });
+    d.addEventListener('click', () => { elle = !elle; d.classList.toggle('durdu', elle); d.setAttribute('aria-label', elle ? 'Hareketi oynat' : 'Hareketi durdur'); if (elle) v.pause(); else oyna(); });
+    const izle = () => new IntersectionObserver(L => { if (L.at(-1).isIntersecting) oyna(); else v.pause(); }, { threshold: .25 }).observe(v);
+    if (document.readyState === 'complete') izle(); else addEventListener('load', izle, { once: true });
+  }
+
   /* ---- Tarif formu: metni kuran kısım eski sayfayla aynı ---- */
   const nokta = s => (/[.!?…]$/.test(s) ? s : s + '.');
   const buyuk = s => s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);

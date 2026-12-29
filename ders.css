@@ -6,7 +6,7 @@
 .hale{position:absolute;inset:0;border-radius:inherit;overflow:hidden}.hale::before{content:"";position:absolute;right:0;bottom:4%;width:min(40vw,600px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 25%,var(--gunes),transparent 78%);opacity:.6}
 .bas-soz{position:relative;z-index:1;padding:clamp(20px,3.4vh,38px) 0 clamp(26px,4.6vh,50px)}
 .sozcuk{font:400 min(16.4vw,35svh,300px)/1.1 Anton,sans-serif;margin-left:-.03em;white-space:nowrap}
-.sozcuk span{--dolu:1.2;display:inline-block;background:url(gorsel/dalga.svg) 0 calc(var(--dolu)*1em)/2.4em 2.6em repeat-x,var(--yazi);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sozcuk span{--dolu:1.2;display:inline-block;padding-top:.16em;margin-top:-.16em;/* Ö ve İ'nin noktası kesilmesin */background:url(gorsel/dalga.svg) 0 calc(var(--dolu)*1em)/2.4em 2.6em repeat-x,var(--yazi);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .ders h1{font:400 clamp(32px,3.7vw,62px)/1.14 Anton,sans-serif;white-space:normal;text-align:left;letter-spacing:0;filter:none;word-spacing:0;text-wrap:balance;margin:0}
 .ozet{font-size:clamp(17px,1.4vw,22px);line-height:1.5;max-width:34em;margin-top:14px}
 .bilgi{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-weight:800;font-size:16px}
@@ -15,6 +15,9 @@
 .nesne{position:relative;align-self:end;margin:-8vh 1vw 0 0;border-radius:0 0 30px 0;clip-path:inset(-30% -30% 0 -30%)}
 .nesne img{display:block;width:100%;max-height:min(80svh,720px);object-fit:contain;object-position:50% 100%}
 
+.ornekler{max-width:1320px;margin:0 auto;padding:64px max(5vw,20px) 0}.ornekler ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.ornekler li{position:relative}.ornekler :is(img,video){display:block;width:100%;height:auto;border-radius:18px}.ornekler video{position:absolute;inset:0;height:100%;opacity:0}.ornekler video.oynuyor{opacity:1}
+.durdur{position:absolute;right:0;bottom:0;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.durdur[hidden]{display:none}.durdur::before{content:"";width:28px;height:28px;border-radius:50%;background:linear-gradient(#fff1da,#fff1da) 10px 9px/3px 10px no-repeat,linear-gradient(#fff1da,#fff1da) 15px 9px/3px 10px no-repeat,rgba(42,10,36,.72)}.durdur.durdu::before{background:conic-gradient(from 60deg at 100% 50%,transparent 0,transparent 180deg,#fff1da 0,#fff1da 240deg,transparent 0) 11px 8px/9px 12px no-repeat,rgba(42,10,36,.72)}
+@media (max-width:900px){.ornekler{padding-top:44px}.ornekler ul{grid-template-columns:repeat(3,1fr);gap:9px}.ornekler :is(img,video){border-radius:13px}}
 .ders-ic{outline:0;max-width:1320px;margin:0 auto;padding:72px max(5vw,20px) 40px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:34px clamp(30px,5vw,84px);align-items:start}
 .ders h2{font:400 clamp(30px,2.9vw,44px)/1.16 Anton,sans-serif}
 .ders-ic{grid-template-rows:auto 1fr}.adimlar{grid-column:1;grid-row:1}.sorular{grid-column:1;grid-row:2}.yan{grid-column:2;grid-row:1/span 2;position:sticky;top:32px;display:grid;gap:44px}
@@ -44,7 +47,7 @@
 .dugme.cizgili{background:none;color:var(--krem);box-shadow:inset 0 0 0 2px var(--krem)}.dugme.cizgili:hover{background:rgba(255,241,218,.14)}
 .indir{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.indir span{font-size:15px}
 .komut{display:flex;align-items:stretch;border-radius:14px;background:#120720;overflow:hidden;max-width:62ch}
-.komut code{flex:1;min-width:0;padding:15px 18px;font:500 16px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}.komut button{border-radius:0;background:var(--cay);min-width:124px}
+.komut code{flex:1;min-width:0;padding:15px 18px;font:500 16px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}.cumle code::before{content:"“"}.cumle code::after{content:"”"}.komut button{border-radius:0;background:var(--cay);min-width:124px}
 .yaptim{background:var(--cay)}.adim.bitti .yaptim{background:none;color:var(--krem);box-shadow:inset 0 0 0 2px var(--cizgi)}
 .bitis{margin-top:18px;border-radius:22px;padding:28px 30px;background:linear-gradient(165deg,#ffc04a,#f4702d);color:#2a0a24}.bitis p{margin:8px 0 14px;font-size:19px}
 .yazi-dugme{border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:10px 0}
