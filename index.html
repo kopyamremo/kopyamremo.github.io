@@ -1,148 +1,154 @@
-<!DOCTYPE html>
-<html lang="tr" class="js-yok">
+<!doctype html>
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; form-action 'self' https://kopyamremo.github.io; base-uri 'none'">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <title>Kopyam Remö · Yapay zekâya iş yaptır</title>
-<meta name="description" content="Yapay zekâya iş yaptırmayı, kod bilmeyenler için kısa derslerle anlatan kanalın sitesi.">
-<meta name="theme-color" content="#f1af2f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="description" content="Yapay zekâya iş yaptırmayı, kod bilmeyenler için anlatıyorum.">
+<meta name="theme-color" content="#120720">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://kopyamremo.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kopyam Remö · Yapay zekâya iş yaptır">
-<meta property="og:description" content="Yapay zekâya iş yaptırmayı, kod bilmeyenler için kısa derslerle anlatan kanalın sitesi.">
+<meta property="og:description" content="Yapay zekâya iş yaptırmayı, kod bilmeyenler için anlatıyorum.">
 <meta property="og:url" content="https://kopyamremo.github.io/">
 <meta property="og:image" content="https://kopyamremo.github.io/kart/ana.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="./simge.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./simge-180.png">
-<link rel="preload" href="./yazi/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=81f22c79">
-<script src="./site.js?v=81f22c79" defer></script>
+<link rel="icon" href="simge.svg">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="preload" href="yazi/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=20ed54cf">
+<link rel="stylesheet" href="kartlar.css?v=20ed54cf">
+<script src="site.js?v=20ed54cf" defer></script>
 </head>
-<body class="">
-<a class="atla" href="#icerik">İçeriğe geç</a>
-<section class="kahraman sari" data-kahraman>
-  <header class="ust koyu">
-  <a class="marka" href="./" aria-label="Kopyam Remö, ana sayfa"><svg viewBox="0 0 26 34" aria-hidden="true"><path d="M3 2h20c-1 6-4 8-4 12s4 6 4 11c0 5-3 7-6 7H9c-3 0-6-2-6-7 0-5 4-7 4-11S4 8 3 2Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M6.3 9h13.4c-.7 1.6-1 3-1 5 0 4 4 6 4 11 0 4-2.5 5.700-5.500 5.700H8.800c-3 0-5.500-1.700-5.500-5.700 0-5 4-7 4-11 0-2-.3-3.400-1-5Z" fill="currentColor"/></svg><span>Kopyam Remö</span></a>
-  <nav aria-label="Site"><a href="#dersler">Dersler</a><a class="genis" href="#nasil">Link nasıl geliyor?</a><a class="genis" href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></nav>
-</header>
-  <div class="sahne" data-sahne data-kare="14" data-kutu="72,40,1240,1000" data-yol="./gorsel/">
-    <div class="sahne-ic">
-      <img class="cay-resim" src="./gorsel/cay.webp?v=81f22c79" width="1408" height="1024" alt="Güneşte duran, tavşan kanı çay dolu ince belli bardak. Tabağında iki küp şeker ve bir kaşık var." fetchpriority="high">
-      <canvas class="cay-kanvas" width="1408" height="1024" aria-hidden="true"></canvas>
-      <canvas class="uc-kanvas" data-uc data-betik="./bardak3b.js?v=81f22c79" data-desen="./gorsel/tabak.webp?v=81f22c79" aria-hidden="true"></canvas>
-      <span class="tel" aria-hidden="true"><img data-src="./gorsel/cay-tel.webp?v=81f22c79" width="1408" height="1024" alt=""></span>
-      <span class="cizgi" aria-hidden="true"></span>
-      <button class="bardak-dokun" type="button" data-yudum aria-label="Çaydan bir yudum al"></button>
-      <span class="ipucu" data-ipucu aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M3 5c6 8 28 8 34 0M3 5l.6 7M3 5l6.6 1.6M37 5l-.6 7M37 5l-6.6 1.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tut, çevir</span>
+<body>
+<a class="atla" href="#ana">Kapağı geç</a>
+<div class="dunya">
+  <header class="sahne" data-sahne>
+    <div class="goz" data-goz><div class="kamera" data-kamera>
+      <div class="kat p p-sokak"><picture><source media="(max-width:700px)" srcset="gorsel/sokak-k.webp"><img src="gorsel/sokak.webp" alt=""></picture></div>
+      <div class="kat p p-vapur"><picture><source media="(max-width:700px)" srcset="gorsel/vapur-k.webp"><img src="gorsel/vapur.webp" alt=""></picture></div>
+      <div class="kat p p-mac"><picture><source media="(max-width:700px)" srcset="gorsel/mac-k.webp"><img src="gorsel/mac.webp" alt=""></picture></div>
+      <div class="kat p p-remo"><i class="gunes"></i></div>
+      <div class="kat p p-cay"><picture><source media="(max-width:700px)" srcset="gorsel/cay-k.webp"><img src="gorsel/cay.webp" alt="" fetchpriority="high"></picture><i class="buhar"></i></div>
+      <div class="kat remo"><picture><source media="(max-width:700px)" srcset="gorsel/remo-k.webp"><img src="gorsel/remo.webp" alt=""></picture></div>
+      <div class="kat arac"><picture><source media="(max-width:700px)" srcset="gorsel/arac-k.webp"><img src="gorsel/arac.webp" alt=""></picture></div>
+      <div class="kat perde"></div>
+      <div class="kat isim"><h1><span>KOPYAM</span> <span>REMÖ</span></h1></div>
+    </div></div>
+    <div class="dem" data-dem aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <a class="asagi" href="#ana" data-dal aria-label="Aşağı in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </header>
+  <main class="ana" id="ana" data-ana tabindex="-1">
+    <div class="ray" data-ray>
+      <div class="ust"><a class="marka" href="#" data-kapaga aria-label="Kopyam Remö, kapağa dön">KOPYAM REMÖ</a><nav aria-label="Katalog"><a href="#egitimler">Eğitimlerimiz</a><a href="#projeler">Projelerimiz</a><a class="takip" href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></nav></div>
+      <div class="serit" data-serit>
+        <section class="soz">
+          <h2>Yapay zekâya <em>iş yaptır.</em></h2>
+          <p>Oyun, site, avatar. Kod bilmeyenler için adım adım anlatıyorum.</p>
+          <form data-form novalidate>
+            <label for="kelime">Videodaki kelimeyi yaz, sayfasını açayım.</label>
+            <div class="satir"><input id="kelime" type="text" placeholder="ör. AVATAR" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"><button type="submit">Aç</button></div>
+            <p class="cevap" data-cevap role="status"></p>
+            <p class="kelimeler" data-kelimeler><!-- kelimeler: kur.py yazar --><a href="avatar/">AVATAR</a><a href="oyun/">OYUN</a><a href="site/">SİTE</a><a href="tarif/">TARİF</a><!-- /kelimeler --></p>
+          </form>
+        </section>
+        <section class="grup" id="egitimler" tabindex="-1"><h3>Eğitimlerimiz</h3><div class="sira">
+<!-- dersler: kur.py yazar -->
+          <article class="kart k-avatar kesik" id="avatar" data-kart aria-label="AVATAR">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-avatar" aria-label="AVATAR, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/remo-telefon.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">AVATAR</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-avatar" data-arka>
+                <img class="kucuk" src="gorsel/remo-telefon.webp" alt="" loading="lazy">
+                <h4>Konuşan kopyanı kur</h4>
+                <p>Hazır klasörü yapay zekâna ver, kurulumu o yapsın.</p>
+                <a class="oyna" href="avatar/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
+          <article class="kart k-oyun acik-kart orta" id="oyun" data-kart aria-label="OYUN">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-oyun" aria-label="OYUN, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/kol.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">OYUN</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-oyun" data-arka>
+                <img class="kucuk" src="gorsel/kol.webp" alt="" loading="lazy">
+                <h4>Kendi küçük oyununu yap</h4>
+                <p>Hazır küçük oyunu yapay zekâna ver, senin fikrine çevirsin.</p>
+                <a class="oyna" href="oyun/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
+          <article class="kart k-site orta" id="site" data-kart aria-label="SİTE">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-site" aria-label="SİTE, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/pencere.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">SİTE</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-site" data-arka>
+                <img class="kucuk" src="gorsel/pencere.webp" alt="" loading="lazy">
+                <h4>Siteni o yapsın, sen denetle</h4>
+                <p>Hazır klasörü yapay zekâna ver, tek sayfalık siteni çıkarsın.</p>
+                <a class="oyna" href="site/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
+          <article class="kart k-tarif" id="tarif" data-kart aria-label="TARİF">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-tarif" aria-label="TARİF, kartı çevir">
+                <span class="resim"><i></i></span>
+                <span class="sanat"><img src="gorsel/tarif.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">TARİF</span>
+                <span class="kart-alt">Ders <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-tarif" data-arka>
+                <img class="kucuk" src="gorsel/tarif.webp" alt="" loading="lazy">
+                <h4>Hatayı düzeltip geçme, kural yap</h4>
+                <p>Boş tarifi doldur, yapay zekâna vereceğin hazır metni kopyala.</p>
+                <a class="oyna" href="tarif/" draggable="false">Dersi aç</a>
+              </div>
+            </div>
+          </article>
+<!-- /dersler -->
+        </div></section>
+        <section class="grup" id="projeler" tabindex="-1"><h3>Projelerimiz</h3><div class="sira">
+          <article class="kart k-sixstar" id="sixstar" data-kart aria-label="Sixstar Kaçış">
+            <div class="kart-ic">
+              <button class="yuz on" type="button" data-on aria-expanded="false" aria-controls="arka-sixstar" aria-label="Sixstar Kaçış, kartı çevir">
+                <span class="resim"><img src="gorsel/sokak-k.webp" alt="" loading="lazy"></span>
+                <span class="sanat"><img src="gorsel/arac-k.webp" alt="" loading="lazy"></span>
+                <span class="kart-ad">SIXSTAR <b>KAÇIŞ</b></span>
+                <span class="kart-alt">Proje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="yuz arka" id="arka-sixstar" data-arka>
+                <img class="fon" src="gorsel/kovala.webp" alt="" loading="lazy">
+                <h4>SIXSTAR <b>KAÇIŞ</b></h4>
+                <p>Yağmurlu gece, arkanda polis. On para çantasını topla, son vapura yetiş.</p>
+                <a class="oyna" href="https://kopyamremo.github.io/sixstar-kacis/" draggable="false">Oyna</a>
+              </div>
+            </div>
+          </article>
+        </div></section>
+        <p class="ipucu" data-ipucu aria-hidden="true">Fareyi yana götür, sıradaki kart gelsin.</p>
+        <footer class="son"><p>Yeni dersler Instagram'da.</p><a class="kanal" href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></footer>
+      </div>
     </div>
-  </div>
-  <main id="icerik" class="soz">
-    <h1><span class="etiket beyaz">Ben çaydayım,</span> <span class="etiket koyu">o çalışıyor.</span></h1>
-    <p class="giris">Yapay zekâya iş yaptırmayı, kod bilmeyenler için anlatıyorum.</p>
-    <p class="gercek-satir"><button class="gercek" type="button" data-gercek aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Bu bardak gerçek mi?</span></button></p>
-    <p class="itiraf" data-itiraf aria-live="polite"></p>
   </main>
-  <div class="masa" data-masa>
-    <div class="masa-ust"><p class="durum" data-durum>Ben Remö, kopyasıyım.</p><svg class="av" viewBox="-300 -236 600 786" aria-hidden="true" focusable="false">
-  <g class="av-dis">
-    <path d="M-262 550 L-250 720 Q-290 330 -130 262 Q0 220 130 262 Q290 330 250 720 L262 550 Z"/>
-    <path d="M-179 277 L179 277 L242 513 L279 513 L269 546 L-269 546 L-279 513 L-242 513 Z"/>
-    <ellipse cx="-250" cy="474" rx="44" ry="36"/><ellipse cx="250" cy="474" rx="44" ry="36"/>
-    <g class="av-kafa"><path d="M-143 -8 Q-160 -128 -92 -172 Q0 -215 92 -172 Q160 -128 143 -8 Q158 130 104 212 Q52 292 0 300 Q-52 292 -104 212 Q-158 130 -143 -8Z"/><ellipse cx="-142" cy="12" rx="26" ry="38"/><ellipse cx="142" cy="12" rx="26" ry="38"/></g>
-  </g>
-  <g stroke="#1b1130" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-255 545 Q-282 330 -130 262 Q0 220 130 262 Q282 330 255 545 Z" fill="#a3204a"/>
-    <path d="M-150 262 Q-175 150 -110 120 L110 120 Q175 150 150 262 Q0 330 -150 262Z" fill="#7c1538"/>
-    <g class="av-kafa">
-      <ellipse cx="-142" cy="12" rx="26" ry="38" fill="#f2bd93"/><ellipse cx="142" cy="12" rx="26" ry="38" fill="#f2bd93"/>
-      <path d="M-138 -20 Q-140 -160 0 -164 Q140 -160 138 -20 Q140 130 0 156 Q-140 130 -138 -20Z" fill="#f2bd93"/>
-      <g stroke="none" fill="#f79d8f"><ellipse cx="-104" cy="34" rx="20" ry="12"/><ellipse cx="104" cy="34" rx="20" ry="12"/></g>
-      <path d="M-143 -8 Q-160 -128 -92 -172 Q0 -215 92 -172 Q160 -128 143 -8 Q130 -40 122 -84 Q92 -112 46 -108 Q0 -84 -46 -108 Q-92 -112 -122 -84 Q-130 -40 -143 -8Z" fill="#2c2233"/>
-      <path d="M-146 6 Q-128 46 -88 62 Q-40 38 0 48 Q40 38 88 62 Q128 46 146 6 Q158 130 104 212 Q52 292 0 300 Q-52 292 -104 212 Q-158 130 -146 6Z" fill="#2c2233"/>
-      <path d="M-70 190 Q-50 240 -22 262 M66 180 Q54 236 26 258 M0 200 L0 262" fill="none" stroke="#46384f" stroke-width="7"/>
-      <g class="av-agiz"><ellipse cx="0" cy="98" rx="36" ry="21" fill="#5a1226" stroke-width="7"/><path d="M-26 88 Q0 78 26 88 L24 95 Q0 88 -24 95Z" fill="#fff" stroke="none"/><ellipse cx="0" cy="112" rx="19" ry="6" fill="#ff7d8e" stroke="none"/></g>
-      <path class="av-gulus" d="M-30 92 Q0 114 30 92" fill="none" stroke="#ff9aa8"/>
-      <path d="M0 58 Q-30 44 -74 76 Q-40 88 0 74 Q40 88 74 76 Q30 44 0 58Z" fill="#2c2233" stroke-width="5"/>
-      <path d="M-8 -12 Q-26 30 0 34 Q16 34 14 26" fill="none" stroke="#bd9373" stroke-width="6"/>
-      <g class="av-goz">
-        <ellipse cx="-60" cy="-18" rx="32" ry="30" fill="#fff" stroke-width="5"/><ellipse cx="60" cy="-18" rx="32" ry="30" fill="#fff" stroke-width="5"/>
-        <g class="av-bebek" stroke="none"><ellipse cx="-56" cy="-14" rx="20" ry="21" fill="#1b1130"/><ellipse cx="56" cy="-14" rx="20" ry="21" fill="#1b1130"/><g fill="#fff"><circle cx="-49" cy="-23" r="7.5"/><circle cx="63" cy="-23" r="7.5"/><circle cx="-63" cy="-5" r="3.5"/><circle cx="49" cy="-5" r="3.5"/></g></g>
-      </g>
-      <g fill="rgba(255,255,255,.1)" stroke-width="9"><circle cx="-60" cy="-18" r="48"/><circle cx="60" cy="-18" r="48"/></g>
-      <path d="M-12 -22 Q0 -32 12 -22 M-108 -24 L-138 -14 M108 -24 L138 -14" fill="none" stroke-width="9"/>
-      <path class="av-kas" d="M-100 -72 Q-68 -100 -26 -86 M100 -72 Q68 -100 26 -86" fill="none" stroke="#2c2233" stroke-width="16"/>
-    </g>
-    <g fill="#f2bd93"><ellipse class="av-el1" cx="-250" cy="474" rx="44" ry="36"/><ellipse class="av-el2" cx="250" cy="474" rx="44" ry="36"/></g>
-    <path d="M-224 296 Q-221 276 -201 276 L201 276 Q221 276 224 296 L242 513 L-242 513Z" fill="#d9dde6"/>
-    <path d="M-279 513 L279 513 L269 545 L-269 545Z" fill="#aeb4c2"/>
-    <path d="M0 341 L16 377 L55 381 L26 407 L35 445 L0 425 L-35 445 L-26 407 L-55 381 L-16 377Z" fill="#ffc446" stroke-width="7"/>
-  </g>
-</svg></div>
-    <form class="masa-kart" data-kelime-formu data-kelimeler='[{"k": "AVATAR", "u": "./avatar/", "d": "hazir"}, {"k": "TARİF", "u": "./tarif/", "d": "hazir"}, {"k": "OYUN", "u": "./oyun/", "d": "hazir"}, {"k": "SİTE", "u": "./site/", "d": "hazir"}]' novalidate>
-      <label for="kelime">Videodaki kelimeyi yaz, <span>sayfasını açayım.</span></label>
-      <div class="kelime-satir"><input id="kelime" name="kelime" type="text" placeholder="ör. AVATAR" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"><button type="submit" class="dugme">Aç</button></div>
-      <p class="kelime-cevap" data-cevap role="status"></p>
-    </form>
-  </div>
-</section>
-<section class="dersler" id="dersler" aria-label="Dersler">
-<a class="poster pembe " href="./avatar/"><span class="poster-yazi"><span class="kelime-etiket">AVATAR</span><strong>Konuşan kopyanı kur</strong><span class="poster-kisa">Hazır klasörü yapay zekâna ver, kurulumu o yapsın.</span><span class="cipler"><span class="cip">Herkese açık</span><span class="cip">Bilgisayarda yapılır</span></span></span><span class="cizim r-kopya"><span class="cizim-ic"><img src="./gorsel/kopya.webp?v=81f22c79" srcset="./gorsel/kopya-k.webp?v=81f22c79 960w, ./gorsel/kopya.webp?v=81f22c79 1600w" sizes="(max-width: 799px) 130vw, 70vw" width="1600" height="1164" alt="" loading="lazy"><canvas class="hareket" data-hareket="kopya" data-kare="24" data-yol="./hareket/kopya-" data-surum="?v=81f22c79" width="982" height="873" style="left:18.167%;top:0.0%;width:81.833%;height:100.0%" aria-hidden="true"></canvas><span class="ortu" data-ikizle style="left:23.75%;top:17.734%;width:65.568%" aria-hidden="true"><img data-src="./gorsel/asil.webp?v=81f22c79" width="800" height="693" alt=""></span><i class="ikiz-cizgi" style="--ust:17.734%;--boy:78.073%"></i></span></span></a>
-<a class="poster turkuaz " href="./tarif/"><span class="poster-yazi"><span class="kelime-etiket noktali">TARİF</span><strong>Hatayı düzeltip geçme, kural yap</strong><span class="poster-kisa">“Video yap” demek yetmiyor. Boş tarifi doldur, hazır metni kopyala.</span><span class="cipler"><span class="cip">Herkese açık</span><span class="cip">Telefonda olur</span></span></span><span class="cizim r-seker"><span class="cizim-ic"><img src="./gorsel/seker.webp?v=81f22c79" srcset="./gorsel/seker-k.webp?v=81f22c79 960w, ./gorsel/seker.webp?v=81f22c79 1600w" sizes="(max-width: 799px) 130vw, 70vw" width="1600" height="1164" alt="" loading="lazy"><canvas class="hareket" data-hareket="seker" data-kare="36" data-yol="./hareket/seker-" data-surum="?v=81f22c79" width="1200" height="873" style="left:0.0%;top:0.0%;width:100.0%;height:100.0%" aria-hidden="true"></canvas></span></span></a>
-<div class="poster oynanir murdum "><a class="poster-bag" href="./oyun/" aria-label="Kendi küçük oyununu yap"></a><span class="poster-yazi"><span class="kelime-etiket">OYUN</span><strong>Kendi küçük oyununu yap</strong><span class="poster-kisa">Hazır küçük oyunu yapay zekâna ver, senin fikrine çevirsin.</span><span class="cipler"><span class="cip">Herkese açık</span><span class="cip">Bilgisayarda yapılır</span></span><a class="dugme oyna" href="https://kopyamremo.github.io/sixstar-kacis/" rel="noopener"><svg viewBox="0 0 15 18" aria-hidden="true"><path d="M0 0l15 9L0 18z" fill="currentColor"/></svg>Oyna</a></span><span class="cizim r-demlik"><span class="cizim-ic"><img src="./gorsel/demlik.webp?v=81f22c79" srcset="./gorsel/demlik-k.webp?v=81f22c79 960w, ./gorsel/demlik.webp?v=81f22c79 1600w" sizes="(max-width: 799px) 130vw, 70vw" width="1600" height="1164" alt="" loading="lazy"><canvas class="hareket" data-hareket="demlik" data-kare="56" data-yol="./hareket/demlik-" data-surum="?v=81f22c79" width="1128" height="852" style="left:0.0%;top:2.405%;width:94.0%;height:97.595%" aria-hidden="true"></canvas><span class="buhar" aria-hidden="true"><i></i><i></i><i></i></span></span></span></div>
-<a class="poster mavi tek" href="./site/"><span class="poster-yazi"><span class="kelime-etiket noktali">SİTE</span><strong>Siteni o yapsın, sen denetle</strong><span class="poster-kisa">Hazır klasörü yapay zekâna ver, tek sayfalık siteni çıkarsın.</span><span class="cipler"><span class="cip">Herkese açık</span><span class="cip">Bilgisayarda yapılır</span></span></span><span class="cizim r-tepsi"><span class="cizim-ic"><img src="./gorsel/tepsi.webp?v=81f22c79" srcset="./gorsel/tepsi-k.webp?v=81f22c79 960w, ./gorsel/tepsi.webp?v=81f22c79 1600w" sizes="(max-width: 799px) 130vw, 70vw" width="1600" height="1164" alt="" loading="lazy"></span></span></a>
-</section>
-<section class="nasil" id="nasil">
-  <div class="nasil-ic">
-    <h2>Link sana nasıl geliyor?</h2>
-    <ol class="sohbet" data-sohbet>
-      <li class="ben"><b>1</b><span class="balon">AVATAR</span><small>Instagram’daki videonun altına kelimeyi yaz.</small></li><li class="o"><b>2</b><span class="balon">AVATAR dersin burada.<i class="dolu">Dersi aç</i></span><small>Mesajlarına düşen düğmeye bas. Göremiyorsan mesaj isteklerine bak.</small></li>
-    </ol>
-    <svg class="av" viewBox="-300 -236 600 786" aria-hidden="true" focusable="false">
-  <g class="av-dis">
-    <path d="M-262 550 L-250 720 Q-290 330 -130 262 Q0 220 130 262 Q290 330 250 720 L262 550 Z"/>
-    <path d="M-179 277 L179 277 L242 513 L279 513 L269 546 L-269 546 L-279 513 L-242 513 Z"/>
-    <ellipse cx="-250" cy="474" rx="44" ry="36"/><ellipse cx="250" cy="474" rx="44" ry="36"/>
-    <g class="av-kafa"><path d="M-143 -8 Q-160 -128 -92 -172 Q0 -215 92 -172 Q160 -128 143 -8 Q158 130 104 212 Q52 292 0 300 Q-52 292 -104 212 Q-158 130 -143 -8Z"/><ellipse cx="-142" cy="12" rx="26" ry="38"/><ellipse cx="142" cy="12" rx="26" ry="38"/></g>
-  </g>
-  <g stroke="#1b1130" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-255 545 Q-282 330 -130 262 Q0 220 130 262 Q282 330 255 545 Z" fill="#a3204a"/>
-    <path d="M-150 262 Q-175 150 -110 120 L110 120 Q175 150 150 262 Q0 330 -150 262Z" fill="#7c1538"/>
-    <g class="av-kafa">
-      <ellipse cx="-142" cy="12" rx="26" ry="38" fill="#f2bd93"/><ellipse cx="142" cy="12" rx="26" ry="38" fill="#f2bd93"/>
-      <path d="M-138 -20 Q-140 -160 0 -164 Q140 -160 138 -20 Q140 130 0 156 Q-140 130 -138 -20Z" fill="#f2bd93"/>
-      <g stroke="none" fill="#f79d8f"><ellipse cx="-104" cy="34" rx="20" ry="12"/><ellipse cx="104" cy="34" rx="20" ry="12"/></g>
-      <path d="M-143 -8 Q-160 -128 -92 -172 Q0 -215 92 -172 Q160 -128 143 -8 Q130 -40 122 -84 Q92 -112 46 -108 Q0 -84 -46 -108 Q-92 -112 -122 -84 Q-130 -40 -143 -8Z" fill="#2c2233"/>
-      <path d="M-146 6 Q-128 46 -88 62 Q-40 38 0 48 Q40 38 88 62 Q128 46 146 6 Q158 130 104 212 Q52 292 0 300 Q-52 292 -104 212 Q-158 130 -146 6Z" fill="#2c2233"/>
-      <path d="M-70 190 Q-50 240 -22 262 M66 180 Q54 236 26 258 M0 200 L0 262" fill="none" stroke="#46384f" stroke-width="7"/>
-      <g class="av-agiz"><ellipse cx="0" cy="98" rx="36" ry="21" fill="#5a1226" stroke-width="7"/><path d="M-26 88 Q0 78 26 88 L24 95 Q0 88 -24 95Z" fill="#fff" stroke="none"/><ellipse cx="0" cy="112" rx="19" ry="6" fill="#ff7d8e" stroke="none"/></g>
-      <path class="av-gulus" d="M-30 92 Q0 114 30 92" fill="none" stroke="#ff9aa8"/>
-      <path d="M0 58 Q-30 44 -74 76 Q-40 88 0 74 Q40 88 74 76 Q30 44 0 58Z" fill="#2c2233" stroke-width="5"/>
-      <path d="M-8 -12 Q-26 30 0 34 Q16 34 14 26" fill="none" stroke="#bd9373" stroke-width="6"/>
-      <g class="av-goz">
-        <ellipse cx="-60" cy="-18" rx="32" ry="30" fill="#fff" stroke-width="5"/><ellipse cx="60" cy="-18" rx="32" ry="30" fill="#fff" stroke-width="5"/>
-        <g class="av-bebek" stroke="none"><ellipse cx="-56" cy="-14" rx="20" ry="21" fill="#1b1130"/><ellipse cx="56" cy="-14" rx="20" ry="21" fill="#1b1130"/><g fill="#fff"><circle cx="-49" cy="-23" r="7.5"/><circle cx="63" cy="-23" r="7.5"/><circle cx="-63" cy="-5" r="3.5"/><circle cx="49" cy="-5" r="3.5"/></g></g>
-      </g>
-      <g fill="rgba(255,255,255,.1)" stroke-width="9"><circle cx="-60" cy="-18" r="48"/><circle cx="60" cy="-18" r="48"/></g>
-      <path d="M-12 -22 Q0 -32 12 -22 M-108 -24 L-138 -14 M108 -24 L138 -14" fill="none" stroke-width="9"/>
-      <path class="av-kas" d="M-100 -72 Q-68 -100 -26 -86 M100 -72 Q68 -100 26 -86" fill="none" stroke="#2c2233" stroke-width="16"/>
-    </g>
-    <g fill="#f2bd93"><ellipse class="av-el1" cx="-250" cy="474" rx="44" ry="36"/><ellipse class="av-el2" cx="250" cy="474" rx="44" ry="36"/></g>
-    <path d="M-224 296 Q-221 276 -201 276 L201 276 Q221 276 224 296 L242 513 L-242 513Z" fill="#d9dde6"/>
-    <path d="M-279 513 L279 513 L269 545 L-269 545Z" fill="#aeb4c2"/>
-    <path d="M0 341 L16 377 L55 381 L26 407 L35 445 L0 425 L-35 445 L-26 407 L-55 381 L-16 377Z" fill="#ffc446" stroke-width="7"/>
-  </g>
-</svg>
-  </div>
-</section>
-<footer class="alt resimli">
-  <p class="alt-buyuk">Bu sitede stok görsel yok.</p>
-  <p>Bardağı, çaydanlığı, şekeri, avatarı yapay zekânın yazdığı kod çizdi.</p>
-  <p class="alt-kucuk">Çerez yok, üyelik yok. Derslerdeki ilerlemen yalnız senin tarayıcında durur. <a href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></p>
-  <div class="alt-resim" aria-hidden="true"><img src="./gorsel/bos.webp?v=81f22c79" width="1408" height="1024" alt="" loading="lazy"></div>
-</footer>
+</div>
 </body>
 </html>

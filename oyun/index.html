@@ -1,12 +1,13 @@
-<!DOCTYPE html>
-<html lang="tr" class="js-yok">
+<!doctype html>
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <title>Kendi küçük oyununu yap · Kopyam Remö</title>
 <meta name="description" content="Remö bir kaçış oyunu yaptı, aşağıdan oynayabilirsin. Sen küçüğünden başlıyorsun: hazır klasörü yapay zekâna veriyorsun, dört soru soruyor, tek ekranlık kendi oyununu çıkarıyor.">
-<meta name="theme-color" content="#3d022d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#120720">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://kopyamremo.github.io/oyun/">
 <meta property="og:type" content="website">
@@ -14,59 +15,53 @@
 <meta property="og:description" content="Remö bir kaçış oyunu yaptı, aşağıdan oynayabilirsin. Sen küçüğünden başlıyorsun: hazır klasörü yapay zekâna veriyorsun, dört soru soruyor, tek ekranlık kendi oyununu çıkarıyor.">
 <meta property="og:url" content="https://kopyamremo.github.io/oyun/">
 <meta property="og:image" content="https://kopyamremo.github.io/kart/oyun.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../simge.svg" type="image/svg+xml">
+<link rel="icon" href="../simge.svg">
 <link rel="apple-touch-icon" href="../simge-180.png">
 <link rel="preload" href="../yazi/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=81f22c79">
-<script src="../site.js?v=81f22c79" defer></script>
+<link rel="stylesheet" href="../site.css?v=20ed54cf">
+<link rel="stylesheet" href="../kartlar.css?v=20ed54cf">
+<link rel="stylesheet" href="../ders.css?v=20ed54cf">
+<script src="../ders.js?v=20ed54cf" defer></script>
 </head>
-<body class="">
+<body class="ders k-oyun acik-kart orta">
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<div class="ders murdum" data-ders="oyun" data-yudum-sayisi="5">
-  <section class="ders-bas">
-    <header class="ust acik">
-  <a class="marka" href="../" aria-label="Kopyam Remö, ana sayfa"><svg viewBox="0 0 26 34" aria-hidden="true"><path d="M3 2h20c-1 6-4 8-4 12s4 6 4 11c0 5-3 7-6 7H9c-3 0-6-2-6-7 0-5 4-7 4-11S4 8 3 2Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M6.3 9h13.4c-.7 1.6-1 3-1 5 0 4 4 6 4 11 0 4-2.5 5.700-5.500 5.700H8.800c-3 0-5.500-1.700-5.500-5.700 0-5 4-7 4-11 0-2-.3-3.400-1-5Z" fill="currentColor"/></svg><span>Kopyam Remö</span></a>
-  <nav aria-label="Site"><a href="../#dersler">Dersler</a><a class="genis" href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></nav>
-</header>
-    <div class="ders-soz">
-      <p class="kelime-etiket">OYUN</p>
-      <h1>Kendi küçük oyununu yap</h1>
-      <p class="ozet">Remö bir kaçış oyunu yaptı, aşağıdan oynayabilirsin. Sen küçüğünden başlıyorsun: hazır klasörü yapay zekâna veriyorsun, dört soru soruyor, tek ekranlık kendi oyununu çıkarıyor.</p>
-      <ul class="bilgi"><li>Bilgisayarda yapılır</li><li>Kod yazmıyorsun</li><li>Claude Code’da denendi</li></ul><a class="dugme oyna" href="https://kopyamremo.github.io/sixstar-kacis/" rel="noopener"><svg viewBox="0 0 15 18" aria-hidden="true"><path d="M0 0l15 9L0 18z" fill="currentColor"/></svg>Oyna</a>
-    </div>
-    <span class="cizim r-demlik"><span class="cizim-ic"><img src="../gorsel/demlik.webp?v=81f22c79" srcset="../gorsel/demlik-k.webp?v=81f22c79 960w, ../gorsel/demlik.webp?v=81f22c79 1600w" sizes="(max-width: 799px) 130vw, 70vw" width="1600" height="1164" alt="Koyu mürdüm bir zeminde parlayan çaydanlık, yanında yeni doldurulmuş bir çay bardağı" fetchpriority="high"><canvas class="hareket" data-hareket="demlik" data-kare="56" data-yol="../hareket/demlik-" data-surum="?v=81f22c79" width="1128" height="852" style="left:0.0%;top:2.405%;width:94.0%;height:97.595%" aria-hidden="true"></canvas><span class="buhar" aria-hidden="true"><i></i><i></i><i></i></span></span></span>
-  </section>
-  <main id="icerik" class="ders-ic">
-    <section class="aktar" data-aktar><h2>Telefondan mı bakıyorsun?</h2><p>Bu ders bilgisayarda yapılıyor. Linki kendine gönder, bilgisayarında aç.</p><p class="aktar-dugme"><button type="button" class="dugme" data-link-kopyala>Linki kopyala</button><a class="dugme cizgili" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp’tan kendine at</a></p></section>
-    <section class="icinde"><h2>Klasörün içinde ne var?</h2><ul><li>Yapay zekânın okuyup uygulayacağı başlangıç dosyası</li><li>Hemen oynanan küçük bir oyun: iyileri topla, kötülerden kaç</li><li>Oyunu yüzlerce tur oynayan bir usta, bir de acemi oyuncu</li></ul><p class="once-bil"><b>Başlamadan önce bil:</b> bu klasörle Remö’nün oyunu kadar büyüğü çıkmaz, tek ekranlık küçük bir oyun çıkar. Yalnız Claude Code ile ve Windows’ta denendi; Claude Code ücretli. Gerçek telefonda henüz denenmedi.</p></section>
-    
-    <div class="yudum-bas"><h2>5 yudumda biter</h2><span class="altlik-bardak" data-bardak style="--kare:14" aria-hidden="true"></span></div>
-    <ol class="yudumlar"><li class="yudum" data-yudum-kart><details open><summary><span class="no">1</span><span class="yudum-ad">Yapay zekâ aracını kur</span></summary><div class="yudum-ic"><p>Bilgisayarındaki dosyaları açıp değiştirebilen bir yapay zekâ gerekiyor. Klasörü ben Claude Code ile denedim.</p><div class="secenekler"><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer"><b>Claude Code</b><span>Ücretsiz planda yok, en az Pro istiyor. Klasör bununla denendi.</span><i>Sitesini aç</i></a><a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer"><b>Antigravity</b><span>Kişisel hesapla ücretsiz başlanıyor. Bu klasörle denemedim.</span><i>Sitesini aç</i></a><a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer"><b>Codex</b><span>Ücretsiz planda sınırlı kullanım var. Bu klasörle denemedim.</span><i>Sitesini aç</i></a></div><p class="dip">Planlara 23 Aralık 2026&#x27;da baktım, değişmiş olabilir.</p><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="yudum" data-yudum-kart><details><summary><span class="no">2</span><span class="yudum-ad">Klasörü indir, araçta aç</span></summary><div class="yudum-ic"><p>Zip dosyasını bir klasöre çıkar, sonra araçta o klasörü aç. Hazır oyunu merak edersen içindeki <b>index.html</b> dosyasına çift tıkla.</p><p class="indir"><a class="dugme" href="oyun-sablonu.zip" download>Klasörü indir</a><span>oyun-sablonu.zip, 13 KB</span></p><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="yudum" data-yudum-kart><details><summary><span class="no">3</span><span class="yudum-ad">Tek cümle yaz, dört soruyu cevapla</span></summary><div class="yudum-ic"><p>Oyunda kim ne yapıyor, kim oynayacak, havası nasıl olsun, ne olmasın? Bunları soracak. Küçük düşün: “Kedi balıkları topluyor, sudan kaçıyor” yeter.</p><div class="komut"><code>BASLA.md dosyasını oku ve başla.</code><button type="button" data-kopyala>Kopyala</button></div><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="yudum" data-yudum-kart><details><summary><span class="no">4</span><span class="yudum-ad">Oyna, neyin kötü olduğunu açık yaz</span></summary><div class="yudum-ic"><p>Ekran görüntüsüne bakıp karar verme, oyna. Sonra ne gördüğünü yaz.</p>
+<header class="ust"><a class="marka" href="../">KOPYAM REMÖ</a><nav aria-label="Site"><a class="geri" href="../#oyun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kartlara dön</a><a class="takip" href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></nav></header>
+<section class="bas">
+  <i class="hale" aria-hidden="true"></i>
+  <div class="bas-soz">
+    <p class="sozcuk"><span data-sozcuk>OYUN</span></p>
+    <h1>Kendi küçük oyununu yap</h1>
+    <p class="ozet">Remö bir kaçış oyunu yaptı, aşağıdan oynayabilirsin. Sen küçüğünden başlıyorsun: hazır klasörü yapay zekâna veriyorsun, dört soru soruyor, tek ekranlık kendi oyununu çıkarıyor.</p>
+    <ul class="bilgi"><li>Bilgisayarda yapılır</li><li>Kod yazmıyorsun</li><li>Claude Code’da denendi</li></ul>
+    <p class="oyun-git"><a class="dugme" href="https://kopyamremo.github.io/sixstar-kacis/" rel="noopener"><svg viewBox="0 0 15 18" aria-hidden="true"><path d="M0 0l15 9L0 18z" fill="currentColor"/></svg>Oyna</a></p>
+  </div>
+  <div class="nesne"><img src="../gorsel/kol-b.webp" alt="Üç boyutlu mor oyun kolu" fetchpriority="high"></div>
+</section>
+<main id="icerik" class="ders-ic" data-ders="oyun" tabindex="-1">
+<section class="aktar" data-aktar><h2>Telefondan mı bakıyorsun?</h2><p>Bu ders bilgisayarda yapılıyor. Linki kendine gönder, bilgisayarında aç.</p><p class="aktar-dugme"><button type="button" class="dugme" data-link-kopyala>Linki kopyala</button><a class="dugme cizgili" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp’tan kendine at</a></p></section>
+<section class="adimlar"><div class="adim-bas"><h2>5 adımda biter</h2><span class="cubuk" aria-hidden="true"><i data-cubuk></i></span></div>
+<ol><li class="adim" data-adim><details open><summary><span class="no">1</span><span>Yapay zekâ aracını kur</span></summary><div class="adim-ic"><p>Bilgisayarındaki dosyaları açıp değiştirebilen bir yapay zekâ gerekiyor. Klasörü ben Claude Code ile denedim.</p><div class="secenekler"><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer"><b>Claude Code</b><span>Ücretsiz planda yok, en az Pro istiyor. Klasör bununla denendi.</span><i>Sitesini aç</i></a><a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer"><b>Antigravity</b><span>Kişisel hesapla ücretsiz başlanıyor. Bu klasörle denemedim.</span><i>Sitesini aç</i></a><a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer"><b>Codex</b><span>Ücretsiz planda sınırlı kullanım var. Bu klasörle denemedim.</span><i>Sitesini aç</i></a></div><p class="dip">Planlara 29 Aralık 2026&#x27;da baktım, değişmiş olabilir.</p><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="adim" data-adim><details><summary><span class="no">2</span><span>Klasörü indir, araçta aç</span></summary><div class="adim-ic"><p>Zip dosyasını bir klasöre çıkar, sonra araçta o klasörü aç. Hazır oyunu merak edersen içindeki <b>index.html</b> dosyasına çift tıkla.</p><p class="indir"><a class="dugme" href="oyun-sablonu.zip" download>Klasörü indir</a><span>oyun-sablonu.zip, 13 KB</span></p><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="adim" data-adim><details><summary><span class="no">3</span><span>Tek cümle yaz, dört soruyu cevapla</span></summary><div class="adim-ic"><p>Oyunda kim ne yapıyor, kim oynayacak, havası nasıl olsun, ne olmasın? Bunları soracak. Küçük düşün: “Kedi balıkları topluyor, sudan kaçıyor” yeter.</p><div class="komut"><code>BASLA.md dosyasını oku ve başla.</code><button type="button" data-kopyala>Kopyala</button></div><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="adim" data-adim><details><summary><span class="no">4</span><span>Oyna, neyin kötü olduğunu açık yaz</span></summary><div class="adim-ic"><p>Ekran görüntüsüne bakıp karar verme, oyna. Sonra ne gördüğünü yaz.</p>
 <dl>
 <dt>Böyle deme</dt><dd>Güzel olmamış.</dd>
 <dt>Böyle de</dt><dd>İlk 10 saniyede üç kez yandım, gelenleri göremiyorum.</dd>
-</dl><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="yudum" data-yudum-kart><details><summary><span class="no">5</span><span class="yudum-ad">Kuralını da yazdır</span></summary><div class="yudum-ic"><p>Düzelttikten sonra şunu ekle. Kural dosyaya giriyor, aynı hatayı bir daha anlatmıyorsun.</p><div class="komut"><code>Bunu düzelt, kuralını da yaz.</code><button type="button" data-kopyala>Kopyala</button></div><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li></ol>
-    <section class="bitis" data-bitis hidden>
-      <h2>Afiyet olsun.</h2>
-      <p>Oyunun hazır. Bir arkadaşına oynat, sen çayını doldur.</p>
-      <button type="button" class="yazi-dugme" data-bastan>Baştan başla</button>
-    </section>
-    <section class="sorular"><h2>Takılırsan</h2><details><summary>Remö’nün oyunu nasıl çıktı?</summary><div class="soru-ic"><p>Tek seferde çıkmadı, on sürüm sürdü. Sahibi kod yazmadı; oynadı ve beğenmediğini yazdı.</p>
+</dl><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li><li class="adim" data-adim><details><summary><span class="no">5</span><span>Kuralını da yazdır</span></summary><div class="adim-ic"><p>Düzelttikten sonra şunu ekle. Kural dosyaya giriyor, aynı hatayı bir daha anlatmıyorsun.</p><div class="komut"><code>Bunu düzelt, kuralını da yaz.</code><button type="button" data-kopyala>Kopyala</button></div><button type="button" class="yaptim" data-yaptim>Yaptım</button></div></details></li></ol>
+<section class="bitis" data-bitis hidden><h2>Bitti.</h2><p>Oyunun hazır. Bir arkadaşına oynat.</p><button type="button" class="yazi-dugme" data-bastan>Baştan başla</button></section></section>
+<div class="yan"><section class="icinde"><h2>Klasörün içinde ne var?</h2><ul><li>Yapay zekânın okuyup uygulayacağı başlangıç dosyası</li><li>Hemen oynanan küçük bir oyun: iyileri topla, kötülerden kaç</li><li>Oyunu yüzlerce tur oynayan bir usta, bir de acemi oyuncu</li></ul><p class="once-bil"><b>Başlamadan önce bil:</b> bu klasörle Remö’nün oyunu kadar büyüğü çıkmaz, tek ekranlık küçük bir oyun çıkar. Yalnız Claude Code ile ve Windows’ta denendi; Claude Code ücretli. Gerçek telefonda henüz denenmedi.</p></section></div>
+<section class="sorular"><h2>Takılırsan</h2><details><summary>Remö’nün oyunu nasıl çıktı?</summary><div class="soru-ic"><p>Tek seferde çıkmadı, şu an yirmi birinci sürümde. Sahibi kod yazmadı; oynadı ve beğenmediğini yazdı.</p>
 <dl>
 <dt>İlk sürüm</dt><dd>Oynanıyordu ama çizgi film gibiydi. Örnek gösterilince görünüm baştan yapıldı.</dd>
 <dt>Araba çok çabuk dağılıyordu</dt><dd>Oyunu deneyen program ustaydı, sorunu görmedi. Eli titreyen bir acemi eklenince ortaya çıktı.</dd>
 </dl></div></details><details><summary>Arkadaşlarım nasıl oynar?</summary><div class="soru-ic"><p>GitHub Pages ile ücretsiz yayınlayabilirsin. Adımları klasördeki README dosyasında; GitHub’ın yardım sayfalarından aldım, baştan sona denemedim. Hesabı sen aç, şifreni yapay zekâna verme. Yüklediğin dosyaları ve kullanıcı adını herkes görür.</p></div></details><details><summary>Bilgisayarım yok, telefonda yapabilir miyim?</summary><div class="soru-ic"><p>Oyun telefonda oynanıyor ama bilgisayarda yapılıyor. Klasör Windows’ta denendi, Mac’te denenmedi.</p></div></details></section>
-  </main>
-  <button class="altlik" type="button" data-altlik aria-label="Kaldığın adıma git"><span class="altlik-bardak" data-bardak style="--kare:14"></span><span class="altlik-sayi" data-sayi>0/5</span></button>
-</div>
-<section class="siradaki"><h2>Sıradaki bardak</h2><a class="poster mavi tek" href="../site/"><span class="poster-yazi"><span class="kelime-etiket noktali">SİTE</span><strong>Siteni o yapsın, sen denetle</strong><span class="poster-kisa">Hazır klasörü yapay zekâna ver, tek sayfalık siteni çıkarsın.</span><span class="cipler"><span class="cip">Herkese açık</span><span class="cip">Bilgisayarda yapılır</span></span></span><span class="cizim r-tepsi"><span class="cizim-ic"><img src="../gorsel/tepsi.webp?v=81f22c79" srcset="../gorsel/tepsi-k.webp?v=81f22c79 960w, ../gorsel/tepsi.webp?v=81f22c79 1600w" sizes="(max-width: 799px) 130vw, 70vw" width="1600" height="1164" alt="" loading="lazy"></span></span></a></section>
-<footer class="alt ">
-  <p class="alt-buyuk">Bu sitede stok görsel yok.</p>
-  <p>Bardağı, çaydanlığı, şekeri, avatarı yapay zekânın yazdığı kod çizdi.</p>
-  <p class="alt-kucuk">Çerez yok, üyelik yok. Derslerdeki ilerlemen yalnız senin tarayıcında durur. <a href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a></p>
-  
-</footer>
+</main>
+<button class="kaldigin" type="button" data-kaldigin aria-label="Kaldığın adıma git"><span data-sayi>0/5</span></button>
+<section class="siradaki">
+  <h2>Sıradaki ders</h2>
+  <a class="sira-kart k-site orta" href="../site/"><span class="sira-soz"><b>SİTE</b><strong>Siteni o yapsın, sen denetle</strong><span>Hazır klasörü yapay zekâna ver, tek sayfalık siteni çıkarsın.</span></span><img src="../gorsel/pencere.webp" alt="" loading="lazy"></a>
+</section>
+<footer class="alt"><p>Yeni dersler Instagram'da.</p><a class="kanal" href="https://www.instagram.com/kopyamremo/" rel="noopener">@kopyamremo</a><p class="alt-kucuk">Çerez yok, üyelik yok. Derslerdeki ilerlemen yalnız senin tarayıcında durur.</p></footer>
 </body>
 </html>
